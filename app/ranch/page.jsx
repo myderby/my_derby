@@ -34,6 +34,7 @@ export default function Ranch(){
  useEffect(()=>{if(token)void refresh(token)},[token]);
  const h=board?.horses?.find(x=>x.id===horse);
  const active=useMemo(()=>(board?.courses||[]).filter(x=>x.status==="ACTIVE"),[board]);
+ const activeCourseForSelectedHorse=active.find(item=>item.horseId===horse)||null;
  const capacity=(board?.ranch?.facilities||[]).reduce((sum,f)=>sum+(Number(f.capacity)||0),0);
  const apply=async()=>{
   if(!horse)return;
@@ -102,7 +103,16 @@ export default function Ranch(){
       <label className="muted" htmlFor="course">이용할 목장 코스</label>
       <select className="field" id="course" value={course} onChange={e=>C(e.target.value)}>{courses.map(([key,title])=><option key={key} value={key}>{title}</option>)}</select>
       <div className="ranch-course-help">휴양은 피로·컨디션 회복, 재활은 부상 회복, 어린말 육성은 0~2세 기초 능력 향상을 지원합니다. 시설 레벨이 높을수록 코스 후 관찰 정보가 늘어납니다.</div>
-      <button className="primary wide" data-tutorial-target="ranch" style={{marginTop:13}} disabled={!h||busy} onClick={apply}>{busy?"신청 중…":"게임머니 결제 후 입소 신청"}</button>
+      {activeCourseForSelectedHorse?
+       <div className="notice" role="status" style={{marginTop:13}}>
+        <b>{activeCourseForSelectedHorse.horseName}</b>은(는) 이미 목장 코스를 진행 중입니다.
+        <div className="muted" style={{marginTop:4}}>
+         {courses.find(x=>x[0]===activeCourseForSelectedHorse.courseType)?.[1]||activeCourseForSelectedHorse.courseType}
+         · 게임 {activeCourseForSelectedHorse.endDay}일 종료 예정
+        </div>
+        <div className="muted" style={{marginTop:4}}>같은 말에 코스를 중복 신청할 수 없습니다.</div>
+       </div>:
+       <button className="primary wide" data-tutorial-target="ranch" style={{marginTop:13}} disabled={!h||busy} onClick={apply}>{busy?"신청 중…":"게임머니 결제 후 입소 신청"}</button>}
      </section>
     </div>
     <div className="ranch-active-courses-head"><b>진행 중인 목장 코스</b><span>{active.length}건</span></div>
