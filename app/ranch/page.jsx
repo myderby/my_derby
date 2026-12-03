@@ -83,7 +83,7 @@ export default function Ranch(){
       <div className="ranch-scene-floor"><span>개인목장 · {board.ranch?.region||"마주님의 목장"}</span><span>보유마 {board.horses.length}두</span></div>
      </div>
      <div className="ranch-stall-strip"><div className="ranch-stall-strip-title"><b>내 마방</b><span>{board.horses.length}두</span></div>
-      <div className="ranch-mini-stalls">{board.horses.slice(0,5).map((item,index)=><button key={item.id} type="button" className={item.id===horse?"ranch-mini-stall selected":"ranch-mini-stall"} onClick={()=>H(item.id)}>
+      <div className="ranch-mini-stalls">{board.horses.map(item=><button key={item.id} type="button" className={item.id===horse?"ranch-mini-stall selected":"ranch-mini-stall"} onClick={()=>H(item.id)}>
        <span aria-hidden="true">♞</span><b>{item.name}</b><small>{item.age}세 · {item.condition??"—"}%</small>
       </button>)}</div>
      </div>
