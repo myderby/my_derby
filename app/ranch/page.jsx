@@ -88,7 +88,7 @@ export default function Ranch(){
       </button>)}</div>
      </div>
      <button className="primary wide ranch-course-cta" data-tutorial-target="ranch" onClick={()=>V("courses")}>휴양·재활·어린말 코스 신청 ›</button>
-     <a href="/stable" className="outline wide ranch-course-cta" style={{display:"block",textAlign:"center",textDecoration:"none"}}>조교사 위탁·계약 ›</a>
+     <a href={horse ? `/stable?horseId=${encodeURIComponent(horse)}` : "/stable"} className="outline wide ranch-course-cta" style={{display:"block",textAlign:"center",textDecoration:"none"}}>조교사 위탁·계약 ›</a>
     </section>
    </div>}
    {board&&view==="courses"&&<>
