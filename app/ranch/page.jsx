@@ -87,8 +87,8 @@ export default function Ranch(){
        <span aria-hidden="true">♞</span><b>{item.name}</b><small>{item.age}세 · {item.condition??"—"}%</small>
       </button>)}</div>
      </div>
-     <div className="ranch-facility-summary"><div><b>목장 시설</b><span>{(board.ranch?.facilities||[]).length}곳 · 수용 {capacity||0}두</span></div><a href="/ranch/management">직원 현황·시설 강화 ›</a></div>
      <button className="primary wide ranch-course-cta" data-tutorial-target="ranch" onClick={()=>V("courses")}>휴양·재활·어린말 코스 신청 ›</button>
+     <a href="/stable" className="outline wide ranch-course-cta" style={{display:"block",textAlign:"center",textDecoration:"none"}}>조교사 위탁·계약 ›</a>
     </section>
    </div>}
    {board&&view==="courses"&&<>
