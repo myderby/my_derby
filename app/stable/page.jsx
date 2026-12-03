@@ -15,6 +15,7 @@ export default function StablePage(){
  const [token,T]=useState(""),[loaded,Loaded]=useState(false),[data,D]=useState(null),
  [horse,H]=useState(""),[trainer,N]=useState(""),[error,E]=useState(""),[msg,M]=useState(""),[busy,B]=useState(false);
  useEffect(()=>{
+  H(new URLSearchParams(window.location.search).get("horseId") || "");
   let active=true;let client;
   try{client=origin()}catch{E("로그인 설정을 확인해주세요.");Loaded(true);return}
   client.auth.getSession().then(({data})=>{if(active){T(data.session?.access_token||"");Loaded(true)}})
