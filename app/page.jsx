@@ -265,7 +265,7 @@ return <main className="shell"><header className="header"><div onClick={()=>go("
  </div>
 </>:
  <div className="notice">{scheduleError||"오늘 경주시간표를 불러오는 중…"}</div>}
-{<a href="/breeding" className="card action row" style={{textDecoration:"none",color:"inherit",display:"flex",marginTop:14}}><div><b className="gold">✧ 교배 신청 · 임신 관리</b><div className="muted">시스템 씨수말 · 궁합 검사 · 임신 · 출산</div></div><span className="tag">교배 ›</span></a>}{<a href="/training" className="card action row" style={{textDecoration:"none",color:"inherit",display:"flex",marginTop:14}}><div><b className="gold">🐎 실제 훈련계획 · 리포트</b><div className="muted">거리·전개 스타일 선택 · 능력 성장 · 피로/컨디션 관리</div></div><span className="tag">훈련 ›</span></a>}{<a href="/entries" className="card action row" style={{textDecoration:"none",color:"inherit",display:"flex",marginTop:14}}><div><b className="gold">🏇 공식 출전 · 기수 신청</b><div className="muted">내 경주마 신청 및 NPC 기수 계약 · 실제 DB 저장</div></div><span className="tag">신청 ›</span></a>}<a href="/world" className="card action row" style={{textDecoration:"none",color:"inherit",display:"flex",marginTop:14}}><div><b className="gold">🐎 내 말 관리</b><div className="muted">내 보유마 · 건강 · 훈련 · 출전 · 번식</div></div><span className="tag">열기 ›</span></a></div></>}
+</div></>}
 {screen==="testRaces"&&<>{title("공식 시간표 경주 강제 테스트","19시 부산·영천 / 20시 서울·영천 / 21시 서울·부산")}
 <div className="area">
 <div className="card row" style={{borderColor:"#b8924e",marginBottom:12}}>
